@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combinación de lanzamiento de dados</title>
+</head>
+<body>
+    <div></div>
+<script>
+    const resultados = [];
+    const resultados2 = [];
+    //const resultados = Array.from({ length: 6 }, () => Array(6).fill(0));
+    for (let i = 0; i < 6; i++) {
+        resultados2[i] = [];
+        for (let j = 0; j < 6; j++) {
+            resultados[i+j] = 0;
+            resultados2[i][j] = 0;
+        }
+    }
+
+    function lanzarDosDados() {
+        const dado1 = Math.floor(Math.random() * 6) + 1;
+        const dado2 = Math.floor(Math.random() * 6) + 1;    
+        return { dado1, dado2, suma: dado1 + dado2 };
+    }
+
+    //let resultado = lanzarDosDados();
+    //console.log(resultado); // Ejemplo: { dado1: 4, dado2: 2, suma: 6 }
+  //  const { dado1, dado2 } = lanzarDosDados();
+
+    // Restamos 1 porque los arrays en JavaScript empiezan en el índice 0
+    //resultados[dado1 - 1][dado2 - 1]++;
+    let resultado;
+    for (let i=0; i<36000;i++) {
+        resultado = lanzarDosDados();
+        resultados[resultado.suma-2]++;
+        resultados2[resultado.dado1-1][resultado.dado2-1]++;
+    }
+
+    let contenido = document.querySelector("div");
+    let tabla = "<table><tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>";
+    for (let i=0; i<6; i++) {
+        tabla += "<tr><td>"+Number(i+1)+"</td>";
+        for (let j=0;j<6;j++) {
+            tabla += "<td>" + resultados2[i][j] + "</td>";
+        }
+        tabla += "</tr>"
+    }
+    tabla += "</table><table>"
+
+    for (let i=2; i<=12; i++) {
+        tabla += "<tr><td>" + i + "</td><td>" + resultados[i-2] + "</td></tr>";
+    }
+    tabla += "</table>"
+    contenido.innerHTML = tabla;
+
+</script>
+</body>
+</html>

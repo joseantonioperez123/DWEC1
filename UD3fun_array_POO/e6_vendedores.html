@@ -6,7 +6,49 @@
     <title>Document</title>
 </head>
 <body>
+    <form action="">
+        <label for="nombre">Nombre de Vendedor:</label>
+        <input type="text" name="nombre" id="nombre" />
+        <label for="semana1">Ventas semana 1: </label>
+        <input type="text" name="semana1" id="semana1" />
+        <label for="semana2">Ventas semana 2: </label>
+        <input type="text" name="semana21" id="semana2" />
+        <label for="semana3">Ventas semana 3: </label>
+        <input type="text" name="semana3" id="semana3" />
+        <label for="semana4">Ventas semana 4: </label>
+        <input type="text" name="semana4" id="semana4" />
+        <button type="button" id="aceptar">Aceptar</button>
+    </form>
+    <p id="listaVendedores"></p>
+
     <script>
+        let vendedores = [];
+        let btn = document.querySelector("button");
+        //let btn = document.getElementById("button");
+        btn.addEventListener("click",calculaVentas);
+
+        function calculaVentas() {
+            let total = 800;
+            let s1 = Number(document.getElementById("semana1").value);
+            let s2 = Number(document.getElementById("semana2").value);
+            let s3 = Number(document.getElementById("semana3").value);
+            let s4 = Number(document.getElementById("semana4").value);
+            total += ( s1 + s2 + s3 + s4 ) * 0.09;
+            let nombre = document.getElementById("nombre").value;
+            console.log(vendedores);
+            
+            vendedores.push([]);
+            console.log(vendedores);
+            vendedores[vendedores.length-1].push(nombre, s1, s2, s3, s4, total);
+            let lista = document.getElementById("listaVendedores");
+            vendedores.forEach( (v) => {
+                lista.innerHTML += v + " hi<br>";
+                //console.log(v);
+            } );
+        }
+
+    </script>
+<!--    <script>
         let vendedores = [];
         /* añade una fila vacía */
         vendedores.push([]);
@@ -16,6 +58,6 @@
         //vendedores[0].push(["Alicia",450, 1000, 300, 700]);
         console.log(vendedores);
         
-    </script>
+    </script> -->
 </body>
 </html>
