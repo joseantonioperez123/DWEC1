@@ -1,0 +1,93 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 30px;
+    color: #334155;
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: auto; /* reparte equitativamente el espacio sobrante
+                    alrededor del contenedor. Se usa para centrar */
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+section {
+    background: white; /* short-hand para background-color... */
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px #0001; /* offset-x offset-y blur-radius color */
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer; /* icono mano */
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #eff6ff;
+}
+
+.eliminar {
+    background: #dc2626;
+}
+
+.eliminar:hover {
+    background: #b91c1c;
+}
+
+.aprobado {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.suspenso {
+    color: #dc2626;
+}
+
+#media {
+    font-weight: bold;
+    text-align: right;
+    margin-top: 20px;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* crear un objeto directamente 
+        let coche = { 
+            marca: "Seat",
+            modelo: "Ibiza",
+            velocidad: 0,
+
+            acelerar: function() {
+                this.velocidad += 10;
+            },
+            frenar: function() {
+                this.velocidad += 10;
+            }
+        }
+        console.log(coche.marca + " " + coche.modelo + " " + coche.velocidad);
+        
+        coche.acelerar();
+        console.log(coche.marca + " " + coche.modelo + " " + coche.velocidad);
+        */
+
+        class Coche {
+            #velocidad;
+            constructor(ma, mo) {
+                this.marca = ma;
+                this.modelo = mo;
+                this.#velocidad = 0;
+            }
+
+            verVelocidad() {
+                return this.#velocidad;
+            }
+            acelerar() {
+                this.#velocidad += 10;
+            }
+            frenar() {
+                this.#velocidad += 10;
+            }
+        }
+        let coche1 = new Coche("Seat","Ibiza");
+        let coche2 = new Coche("Renault","Megane");
+        let coche3 = new Coche("Ferrari","F40");
+        console.log(coche1);
+        
+        coche1.acelerar();
+        coche3.acelerar();
+        console.log(coche1.velocidad);
+        
+        console.log(coche1.verVelocidad());
+         
+
+
+    </script>
+</body>
+</html>
