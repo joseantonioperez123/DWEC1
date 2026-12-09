@@ -30,8 +30,8 @@ formulario.addEventListener("submit", (event) => {
     const nombre = document.getElementById("nombre").value.trim();
     const edad = document.getElementById("edad").value;
     const nota = document.getElementById("nota").value;
-    if ( !nombre || edad < 1 || edad >120 || 
-        !Number.isFinite(nota) || !Number.isFinite(edad)) {
+    if ( !nombre || Number(edad) < 1 || Number(edad) >120 || 
+        !Number.isFinite(Number(nota)) || !Number.isFinite(Number(edad))) {
             alert("Hay valores no válidos");
             return;
     }

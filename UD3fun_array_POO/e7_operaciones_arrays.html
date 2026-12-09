@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones con arrays</title>
+</head>
+<body>
+    <script>
+        let datos = new Array(10);
+        for (let i=0; i<10; i++)
+            datos[i]=0;
+        console.log(datos);
+        let nuevos=datos.map(n=>Number(n)+1);
+        console.log(datos);
+        console.log(nuevos);
+        nuevos.forEach(n=>console.log(n+" "));
+        
+    </script>
+</body>
+</html>

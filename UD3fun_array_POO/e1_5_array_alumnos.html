@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array de alumnos</title>
+</head>
+<body>
+    
+<script>
+
+/* Ejercicios 1 a 4 */
+
+let clase=["Angel Garcia, 20, 6, 7, 10",
+            "Angela Gracia, 30, 5, 8, 9",
+            "Manuel López, 22, 4, 9, 7"
+        ];
+
+function nota(alumno,trimestre) {
+    let notas = alumno.split(",");
+    console.log(notas);
+    if ( trimestre == null )
+        return (Number(notas[2]) + Number(notas[3]) + 
+                Number(notas[4])) / 3;
+    return notas[trimestre+1];
+}
+
+function media_edad() {
+    let total = 0;
+    clase.forEach((alumno) => {
+        let datos = alumno.split(",");
+        total += Number(datos[1]);
+    } );
+    return total / clase.length;
+}
+
+function aleatorio() {
+    let n = Math.floor(Math.random() * clase.length);
+    console.log(`Número aleatorio: ${n}`);
+    let datos = clase[n].split(",");
+    return datos[0];
+}
+
+console.log(nota(clase[0]));
+console.log(`Media de edad ${media_edad()}`);
+console.log(aleatorio());
+
+/* Ejercicio 5 */
+
+let numeros = [];
+let pares=[];
+let impares=[];
+for (let i=0; i<100; i++) {
+    let r = Math.floor(Math.random() * 1000);
+    numeros.push(r);
+    console.log(r);
+    if ( (r%2) == 0)
+        pares.push(r);
+    else
+        impares.push(r);
+}
+let organizado = pares.concat(impares);
+console.log(organizado);
+//console.log(pares);
+//console.log(impares);
+
+
+
+</script>
+</body>
+</html>
