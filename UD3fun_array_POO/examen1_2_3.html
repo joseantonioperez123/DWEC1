@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen unidades 1, 2 y 3</title>
+</head>
+<body>
+    <script>
+        const productos= [
+            { id: 1, nombre: "Laptop Gamer", categoria: "Electrónica",
+                precio: 1500, stock: 10 },
+            { id: 2, nombre: "Silla de Oficina Ergonómica",
+                categoria: "Hogar", precio: 250, stock: 20 },
+            { id: 3, nombre: "Libro 'Clean Code'",
+                categoria: "Libros", precio: 45, stock: 50 }];
+        function valor(stock,precio) {
+            return stock*precio;
+        }
+        function ejercicio6(prod,cat,valor) {
+            if (prod) {
+                let p=productos.find(producto=>producto.id===prod);
+                if (p)
+                    return valor(p.precio,p.stock);
+                else
+                    return "Producto no encontrado";
+            } else {
+                if (cat) {
+                    let p=productos.filter(producto=>producto.categoria===cat);
+                    console.log(`productos de ${cat}=${p}`);
+                    
+                    let total=0;
+                    p.reduce((total,producto)=>total+=valor(producto.precio,producto.stock));
+                    return total;
+                }
+            }
+        }
+        console.log(ejercicio6(1,undefined,valor));
+        console.log(ejercicio6(4,undefined,valor));
+        console.log(ejercicio6(undefined,"Hogar",valor));
+        
+    </script>
+</body>
+</html>
