@@ -7,6 +7,27 @@
 </head>
 <body>
     <script>
+        function ejercicio1(cadena) {
+            let a = e = i = o = u = 0;
+            for ( x = 0; x < cadena.length; x++ ) {
+                switch (cadena.charAt(x).toLowerCase()) {
+                    case 'a': a++;
+                        break;
+                    case 'e': e++;
+                        break;
+                    case 'i': i++;
+                        break;
+                    case 'o': o++;
+                        break;
+                    case 'u': u++;
+                        break;              
+                }
+            }
+            return { a, e, i, o, u};
+        }
+        console.log(ejercicio1("a ver cuántas vocales tiene esto"));
+        
+
         const productos= [
             { id: 1, nombre: "Laptop Gamer", categoria: "Electrónica",
                 precio: 1500, stock: 10 },
