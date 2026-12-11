@@ -7,27 +7,58 @@
 </head>
 <body>
     <script>
+        /* develver número de vocales de una cadena */
         function ejercicio1(cadena) {
             let a = e = i = o = u = 0;
             for ( x = 0; x < cadena.length; x++ ) {
                 switch (cadena.charAt(x).toLowerCase()) {
-                    case 'a': a++;
-                        break;
-                    case 'e': e++;
-                        break;
-                    case 'i': i++;
-                        break;
-                    case 'o': o++;
-                        break;
-                    case 'u': u++;
-                        break;              
+                    case 'a': a++; break;
+                    case 'e': e++; break;
+                    case 'i': i++; break;
+                    case 'o': o++; break;
+                    case 'u': u++; break;              
                 }
             }
             return { a, e, i, o, u};
         }
         console.log(ejercicio1("a ver cuántas vocales tiene esto"));
         
+        /* divisores. Por defecto lo hace de los 100 primeros números */
+        function ejercicio2(n=100) {
+            for (let i=1; i<=n; i++) {
+                if (i%5==0 && i%3==0)
+                    console.log("Div3 + Div5");
+                else
+                    if (i%5==0) console.log('Div5');
+                    else if (i%3==0) console.log('Div3');
+                        else console.log(i);
+            }
+        }
+        ejercicio2();
 
+        /* balanceo de paréntesis */
+        function ejercicio3(cadena) {
+            let contador=0;
+            for (let i=0; i<cadena.length; i++) {
+                if (cadena.charAt(i)=="(")
+                    contador++;
+                if (cadena.charAt(i)==")") {
+                    contador--;
+                    if (contador<0)
+                        return false;
+                }
+            }
+            return (contador==0) ? true : false;
+        }
+        console.log(ejercicio3("a((()()))"));
+        console.log(ejercicio3("())"));
+
+        /* temporizador */
+        function ejercicio4(minutos) {
+
+        }
+        
+        /* calcular valor de producto o categorías */
         const productos= [
             { id: 1, nombre: "Laptop Gamer", categoria: "Electrónica",
                 precio: 1500, stock: 10 },
@@ -38,6 +69,8 @@
         function valor(stock,precio) {
             return stock*precio;
         }
+        /* prod=id de producto, cat=nombre de categoría, 
+            valor=función para calcular valor de un producto */
         function ejercicio6(prod,cat,valor) {
             if (prod) {
                 let p=productos.find(producto=>producto.id===prod);
@@ -47,11 +80,14 @@
                     return "Producto no encontrado";
             } else {
                 if (cat) {
-                    let p=productos.filter(producto=>producto.categoria===cat);
+                    let p=productos.filter(producto => producto.categoria===cat);
                     console.log(`productos de ${cat}=${p}`);
-                    
-                    let total=0;
-                    p.reduce((total,producto)=>total+=valor(producto.precio,producto.stock));
+                    console.log(p);                    
+                    //let total=0;
+                    let total=p.reduce((total,producto) => 
+                        total+valor(producto.precio,producto.stock)
+                    , 0);
+                    //console.log(total);
                     return total;
                 }
             }
