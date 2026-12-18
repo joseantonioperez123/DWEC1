@@ -7,7 +7,7 @@
 </head>
 <body>
     <script>
-        /* develver número de vocales de una cadena */
+        /* devolver número de vocales de una cadena */
         function ejercicio1(cadena) {
             let a = e = i = o = u = 0;
             for ( x = 0; x < cadena.length; x++ ) {
@@ -55,10 +55,54 @@
 
         /* temporizador */
         function ejercicio4(minutos) {
+            let segundosTotales = Math.floor(minutos * 60);
 
+            const intervalo = setInterval(() => {
+                // Calculamos minutos y segundos restantes
+                const mins = Math.floor(segundosTotales / 60);
+                const segs = segundosTotales % 60;
+
+                // Formateamos a dos dígitos (MM:SS)
+                const minsFormateados = String(mins).padStart(2, '0');
+                const segsFormateados = String(segs).padStart(2, '0');
+
+                console.log(`${minsFormateados}:${segsFormateados}`);
+
+                // Si llegamos a 0, detenemos el intervalo y avisamos
+                if (segundosTotales <= 0) {
+                    clearInterval(intervalo);
+                    console.log("¡Tiempo terminado!");
+                    return;
+                }
+
+                segundosTotales--;
+            }, 1000);
         }
+
+        ejercicio4(2);
         
-        /* calcular valor de producto o categorías */
+        /* e5. buscar la fecha menor en un array */
+        function ejercicio5(fechas) {
+            if (!fechas || fechas.length === 0) return null; 
+            // Función auxiliar para convertir "dd/mm/aaaa" a "aaaa-mm-dd" 
+            const aFormatoComparable = (fechaStr) => {
+	            const [dia, mes, anio] = fechaStr.split('/'); 
+	            return `${anio}-${mes.padStart(2, '0')}-${dia.padStart(2, '0')}`;
+            };
+            let fechaMenor = fechas[0];
+            for (let i = 1; i < fechas.length; i++) {
+	            if (aFormatoComparable(fechas[i])<aFormatoComparable(fechaMenor)) {
+    	        	fechaMenor = fechas[i];
+ 	            }
+            }
+            return fechaMenor;
+        }
+
+        // Ejemplo de uso: 
+        const listaFechas = ["15/08/2025", "02/01/2024", "28/12/2023", "10/05/2024"];
+        console.log(ejercicio5(listaFechas)); // "28/12/2023"
+        
+        /* e6. calcular valor de producto o categorías */
         const productos= [
             { id: 1, nombre: "Laptop Gamer", categoria: "Electrónica",
                 precio: 1500, stock: 10 },
@@ -66,6 +110,7 @@
                 categoria: "Hogar", precio: 250, stock: 20 },
             { id: 3, nombre: "Libro 'Clean Code'",
                 categoria: "Libros", precio: 45, stock: 50 }];
+
         function valor(stock,precio) {
             return stock*precio;
         }
@@ -74,10 +119,8 @@
         function ejercicio6(prod,cat,valor) {
             if (prod) {
                 let p=productos.find(producto=>producto.id===prod);
-                if (p)
-                    return valor(p.precio,p.stock);
-                else
-                    return "Producto no encontrado";
+                if (p) return valor(p.precio,p.stock);
+                else return "Producto no encontrado";
             } else {
                 if (cat) {
                     let p=productos.filter(producto => producto.categoria===cat);
@@ -96,6 +139,62 @@
         console.log(ejercicio6(4,undefined,valor));
         console.log(ejercicio6(undefined,"Hogar",valor));
         
+        // ejercicioi 7: clases
+        class Cuenta {
+            titular
+            saldo
+            constructor(titular, saldo=0) {
+                this.titular = titular;
+                this.saldo = saldo;
+            }
+            /*Cuenta(titular, saldo=0) {
+                this.titular = titular;
+                this.saldo = saldo;
+            }*/
+            depositar ( cantidad ) {
+                this.saldo += cantidad;
+            }
+            retirar ( cantidad ) {
+                if ( this.saldo > cantidad ) {
+                    this.saldo -= cantidad;
+                    return true;
+                } else return false;
+            }
+        }
+
+        class CuentaCorriente extends Cuenta {
+            constructor(tit,sald,lim) {
+                super(tit,sald);
+                this.limiteCredito=lim;
+            }
+            retirar(cantidad) {
+                if ( (this.saldo+this.limiteCredito) > cantidad ) {
+                    this.saldo -= cantidad;
+                    return true;
+                } else return false;
+            }
+        }
+
+        class CuentaAhorro extends Cuenta {
+            constructor(tit,sald,i) {
+                super(tit,sald);
+                this.interes=i;
+            }
+
+            aplicarInteres() {
+                this.saldo += (this.saldo*this.interes/100);
+            }
+        }
+
+        let cuentaVacia=new Cuenta("Pepe");
+        let cuentaDinero=new Cuenta("Pepa",50);
+        let ccc=new CuentaCorriente("Lorena",40);
+        ccc.depositar(30);
+        if (ccc.retirar(90))
+            console.log('Retiré 90');
+        else console.log('No he podido retirar');
+        let ahorro=new CuentaAhorro("Yesenia",100,8);
+        ahorro.aplicarInteres();
     </script>
 </body>
 </html>

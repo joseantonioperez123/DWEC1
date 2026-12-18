@@ -90,7 +90,7 @@ function borrarAlumno(e){
 }
 
 tabla.addEventListener("click",borrarAlumno);
-/* Borrar alumno */
+/* Borrar alumno con la función en el Listener */
 //tabla.addEventListener("click", function(e){
     /* classList devuelve una lista de todas las clases del elemento */
     /* métodos de classList: contains, add, remove, toggle, replace */
