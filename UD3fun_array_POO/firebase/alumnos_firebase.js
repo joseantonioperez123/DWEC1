@@ -29,7 +29,15 @@ import { getFirestore, collection, addDoc, doc, getDocs, deleteDoc, updateDoc } 
         "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 import { firebaseConfig } from "./config_firebase.js";
-
+/* config_firebase.js en .gitignore para que no suba a GitHub público */
+/*const firebaseConfig = {
+    apiKey: "proporcionado por Firebase",
+    authDomain: "proporcionado por Firebase",
+    projectId: "proporcionado por Firebase",
+    storageBucket: "proporcionado por Firebase",
+    messagingSenderId: "proporcionado por Firebase",
+    appId: "proporcionado por Firebase"
+  };*/
 
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
