@@ -22,21 +22,14 @@ class Alumno {
 }
 
   // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
-  import { getFirestore, collection, addDoc, doc, getDocs, deleteDoc, updateDoc } from 
+import { getFirestore, collection, addDoc, doc, getDocs, deleteDoc, updateDoc } from 
         "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyA5uRdCJo5x3av5xmsM7dH_hx-W9UvdWOk",
-    authDomain: "clase-alumnos-dcf6c.firebaseapp.com",
-    projectId: "clase-alumnos-dcf6c",
-    storageBucket: "clase-alumnos-dcf6c.firebasestorage.app",
-    messagingSenderId: "625917181617",
-    appId: "1:625917181617:web:fdc1a0d7f6270ab5116c90"
-  };
+import { firebaseConfig } from "./config_firebase.js";
+
 
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
