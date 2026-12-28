@@ -12,20 +12,22 @@ class Alumno {
     mostrarDatos(){
         return `${this.nombre} (${this.edad} años) - Nota: ${this.nota}`;
     }
-    toFirestore() {
+    /*toFirestore() {
         return {
             nombre: this.nombre,
             edad: this.edad,
             nota: this.nota
         };
-    }
+    }*/
 }
 
-  // Import the functions you need from the SDKs you need
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-import { getFirestore, collection, addDoc, doc, getDocs, deleteDoc, updateDoc } from 
+// Import the functions you need from the SDKs you need
+import { initializeApp } from 
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+import { getFirestore, collection, addDoc, doc, getDocs, deleteDoc,
+     updateDoc } from 
         "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 import { firebaseConfig } from "./config_firebase.js";
@@ -39,12 +41,11 @@ import { firebaseConfig } from "./config_firebase.js";
     appId: "proporcionado por Firebase"
   };*/
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
 
-  const db = getFirestore(app);
+const db = getFirestore(app);
 
-//console.log(db);
 // creamos array vacío
 let alumnos = [];
 
@@ -89,7 +90,7 @@ formulario.addEventListener("submit", async function(event) {
         alumnos.push(alumno);
     } else {
         // Modificar un alumno existente
-        console.log(alumnos[indiceEdicion].id);
+        //console.log(alumnos[indiceEdicion].id);
         await updateDoc(doc(db,"alumnos",alumnos[indiceEdicion].id),{nota:nota});
         alumnos[indiceEdicion].nota = nota; // no creamos un objeto nuevo
         indiceEdicion = null;
